@@ -1,0 +1,120 @@
+import subprocess
+
+# C++ code to be executed
+cpp_code = """
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class Member {
+public:
+    string name;
+    int id;
+    int amountPaid;
+    bool withdrawn;
+
+    Member(string n, int i) {
+        name = n;
+        id = i;
+        amountPaid = 0;
+        withdrawn = false;
+    }
+
+    void payAmount(int amount) {
+        amountPaid += amount;
+    }
+
+    void display() {
+        cout << "ID: " << id << " | Name: " << name << " | Paid: " << amountPaid << " | "
+             << (withdrawn ? "Withdrawn" : "Pending") << endl;
+    }
+};
+
+class Committee {
+private:
+    vector<Member> members;
+    int totalAmount;
+    int currentWithdrawIndex;
+
+public:
+    Committee() {
+        totalAmount = 0;
+        currentWithdrawIndex = 0;
+    }
+
+    void addMember(string name, int id) {
+        members.push_back(Member(name, id));
+    }
+
+    void collectMoney(int id, int amount) {
+        for (auto &member : members) {
+            if (member.id == id) {
+                member.payAmount(amount);
+                totalAmount += amount;
+                cout << "\\n✅ Collected " << amount << " from " << member.name << "!" << endl;
+                return;
+            }
+        }
+        cout << "\\n❌ Member not found!" << endl;
+    }
+
+    void withdrawCommittee() {
+        if (currentWithdrawIndex < members.size()) {
+            members[currentWithdrawIndex].withdrawn = true;
+            cout << "\\n🎉 Committee withdrawn by " << members[currentWithdrawIndex].name << "!" << endl;
+            currentWithdrawIndex++;
+        } else {
+            cout << "\\n⚠️ All members have withdrawn their committees." << endl;
+        }
+    }
+
+    void showRemainingMembers() {
+        cout << "\\n📜 Remaining Members:" << endl;
+        for (auto &member : members) {
+            if (!member.withdrawn) {
+                member.display();
+            }
+        }
+    }
+};
+
+int main() {
+    Committee committee;
+    committee.addMember("Ali", 1);
+    committee.addMember("Ahmed", 2);
+    committee.addMember("Sara", 3);
+    committee.addMember("Aisha", 4);
+    committee.addMember("Bilal", 5);
+
+    committee.collectMoney(1, 1000);
+    committee.collectMoney(2, 2000);
+    committee.collectMoney(3, 1500);
+    committee.collectMoney(4, 1800);
+    committee.collectMoney(5, 1200);
+
+    committee.withdrawCommittee();
+    committee.showRemainingMembers();
+
+    return 0;
+}
+"""
+
+# Save C++ code to a file
+cpp_filename = "/mnt/data/committee_management.cpp"
+with open(cpp_filename, "w") as file:
+    file.write(cpp_code)
+
+# Compile the C++ code
+compile_command = ["g++", cpp_filename, "-o", "/mnt/data/committee_management"]
+compile_result = subprocess.run(compile_command, capture_output=True, text=True)
+
+# Check for compilation errors
+if compile_result.returncode == 0:
+    # Run the compiled program
+    run_command = ["/mnt/data/committee_management"]
+    run_result = subprocess.run(run_command, capture_output=True, text=True)
+    output = run_result.stdout
+else:
+    output = compile_result.stderr
+
+output
