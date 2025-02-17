@@ -1,0 +1,184 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+#define MAX_MEMBERS 5
+
+// Project Title
+void displayTitle() {
+    cout << "====================================\n";
+    cout << "      COMMITTEE MANAGEMENT SYSTEM   \n";
+    cout << "====================================\n";
+}
+
+class Member 
+{
+private:
+    string name;
+    double amountPaid;
+    bool withdrawn;
+
+public:
+    Member() : name(""), amountPaid(0), withdrawn(false) {}
+    Member(string n, double amt) : name(n), amountPaid(amt), withdrawn(false) {}
+    
+    string getName() 
+	{ 
+		return name; 
+	}
+    double getAmountPaid() 
+	{ 
+		return amountPaid; 
+	}
+    bool isWithdrawn()
+	{ 
+		return withdrawn; 
+	}
+    void markWithdrawn() 
+	{
+		 
+		withdrawn = true; 
+	}
+    
+    void displayInfo() 
+	{
+        cout << "Name: " << name << " | Amount Paid: " << amountPaid << " | Withdrawn: " << (withdrawn ? "Yes" : "No") << endl;
+    }
+};
+
+class Committee 
+{
+private:
+    Member members[MAX_MEMBERS];
+    double contributions[MAX_MEMBERS] = {0};
+    int totalMembers;
+    double totalCommitteeAmount;
+
+public:
+    Committee(double amt) : totalMembers(0), totalCommitteeAmount(amt) {}
+    
+    void addMember(string name) 
+	{
+        if (totalMembers < MAX_MEMBERS) 
+		{
+            members[totalMembers] = Member(name, totalCommitteeAmount / MAX_MEMBERS);
+            totalMembers++;
+            cout << "Member " << name << " added successfully.\n";
+        } else 
+		{
+            cout << "Committee already has " << MAX_MEMBERS << " members!\n";
+        }
+    }
+    
+    void showMembers() 
+	{
+        cout << "\nAll Committee Members: \n";
+        for (int i = 0; i < totalMembers; i++) 
+		{
+            members[i].displayInfo();
+        }
+    }
+    
+    void withdrawCommittee(string memberName) 
+	{
+        for (int i = 0; i < totalMembers; i++) 
+		{
+            if (members[i].getName() == memberName && !members[i].isWithdrawn()) 
+			{
+                char choice;
+                cout << "Are you sure you want to withdraw for " << memberName << "? (y/n): ";
+                cin >> choice;
+                if (choice == 'y' || choice == 'Y') 
+				{
+                    members[i].markWithdrawn();
+                    cout << memberName << " has received 25000 as committee withdrawal!\n";
+                } else 
+				{
+                    cout << "Withdrawal cancelled.\n";
+                }
+                return;
+            }
+        }
+        cout << "Member not found or already withdrawn!\n";
+    }
+    
+    void showWithdrawnMembers() 
+	{
+        cout << "\nWithdrawn Members:\n";
+        for (int i = 0; i < totalMembers; i++) 
+		{
+            if (members[i].isWithdrawn()) 
+			{
+                members[i].displayInfo();
+            }
+        }
+    }
+    
+    void showRemainingMembers() {
+        cout << "\nRemaining Members:\n";
+        for (int i = 0; i < totalMembers; i++) 
+		{
+            if (!members[i].isWithdrawn()) 
+			{
+                members[i].displayInfo();
+            }
+        }
+    }
+};
+
+int main() 
+{
+    displayTitle();
+    double totalAmount;
+    cout << "Enter total committee amount: ";
+    cin >> totalAmount;
+    
+    Committee committee(totalAmount); 
+    string name;
+    
+    cout << "Enter " << MAX_MEMBERS << " committee members: \n";
+    for (int i = 0; i < MAX_MEMBERS; i++) 
+	{
+        cout << "Enter name for member " << (i + 1) << ": ";
+        cin.ignore();
+        getline(cin, name);
+        committee.addMember(name);
+    }
+    
+    char choice;
+    do 
+	{
+        cout << "\nMenu:\n1. Show All Members\n2. Withdraw Committee\n3. Show Withdrawn Members\n4. Show Remaining Members\n5. Exit\nEnter your choice: ";
+        int option;
+        cin >> option;
+        
+        switch (option) 
+		{
+            case 1:
+                committee.showMembers();
+                break;
+            case 2:
+                cout << "Enter member name to withdraw: ";
+                cin.ignore();
+                getline(cin, name);
+                committee.withdrawCommittee(name);
+                break;
+            case 3:
+                committee.showWithdrawnMembers();
+                break;
+            case 4:
+                committee.showRemainingMembers();
+                break;
+            case 5:
+                cout << "Exiting...\n";
+                return 0;
+            default:
+                cout << "Invalid choice!\n";
+        }
+        
+        cout << "Do you want to continue? (y/n): ";
+        cin >> choice;
+    } while (choice == 'y' || choice == 'Y');
+    
+    return 0;
+}
