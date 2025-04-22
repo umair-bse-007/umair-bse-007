@@ -1,4 +1,4 @@
-![WhatsApp Image 2025-04-22 at 12 41 02_8a09ff77](https://github.com/user-attachments/assets/ec73d375-d4cb-461f-8b08-b9153f1414b3)# TaskTrack - Task Management Mobile App
+
 
 **TaskTrack** is a task management mobile application built with **Flutter**. This app helps users manage their tasks efficiently by providing features such as adding, editing, deleting, marking tasks as completed, generating PDF reports, and receiving notifications. It also supports theme customization (dark/light mode) and integrates local storage (SQLite) to save task data.
 
@@ -15,18 +15,31 @@
 - **PDF Report**: Generate a PDF report of all tasks and share or print them.
 
 ---
-![Uploading WhatsApp Imag![WhatsApp Image 2025-04-22 at 12 41 02_d7d94323](https://github.com/user-attachments/assets/ac298e19-57dd-4df0-8d74-885959e3ae34)![WhatsApp Image 2025-04-22 at 12 41 03_e4147373](https://github.com/user-attachments/assets/deb256e3-1f78-49ad-aa2b-7c781f687afa)
-e 2025-04-22 at 12.41.02_8a09ff77.jpg…]()
-![WhatsApp Image 2025-04-22 at 12 41 01_b32e444d](https://github.com/user-attachments/assets/abb53c56-6426-4a93-8f3f-3a78dceb9ad8)
+
+![WhatsApp Image 2025-04-22 at 12 41 05_bec47f58](https://github.com/user-attachments/assets/8646bd25-cec0-4b21-b14a-3fafc2ea5a51)
+
+![WhatsApp Image 2025-04-22 at 12 41 04_8069d641](https://github.com/user-attachments/assets/c28c350d-aad9-4c0b-9746-800b762f6eb2)
 
 
+https://github.com/user-attachments/assets/541ce51d-f24a-434e-a918-a5a9d82f2adc
+
+![WhatsApp Image 2025-04-22 at 12 41 03_63a10248](https://github.com/user-attachments/assets/b10d9489-1dc0-41f2-ac5d-6910f2fa5099)
+
+![WhatsApp Image 2025-04-22 at 12 41 02_d7d94323](https://github.com/user-attachments/assets/49f51b60-5737-4d51-b292-50b65c67ee84)
+![WhatsApp Image 2025-04-22 at 12 41 01_b32e444d](https://github.com/user-attachments/assets/ebff6bc7-b833-4a2a-a40c-322f18a3e6e6)
 
 
+![WhatsApp Image 2025-04-22 at 12 41 03_e4147373](https://github.com/user-attachments/assets/66b469c2-fa8a-47b6-b11c-e5c119e5957b)
+![WhatsApp Image 2025-04-22 at 12 41 02_8a09ff77](https://github.com/user-attachments/assets/1d00bc07-9707-4a73-acef-4d7c5c43933b)
 
 
 
 ---
-## Video Demo
+## 
+
+https://github.com/user-attachments/assets/bec5d183-b675-4795-96b2-80771387ca41
+
+Video Demo
 
 ## Dependencies
 
