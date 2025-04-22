@@ -1,4 +1,4 @@
-# TaskTrack - Task Management Mobile App
+![WhatsApp Image 2025-04-22 at 12 41 02_8a09ff77](https://github.com/user-attachments/assets/ec73d375-d4cb-461f-8b08-b9153f1414b3)# TaskTrack - Task Management Mobile App
 
 **TaskTrack** is a task management mobile application built with **Flutter**. This app helps users manage their tasks efficiently by providing features such as adding, editing, deleting, marking tasks as completed, generating PDF reports, and receiving notifications. It also supports theme customization (dark/light mode) and integrates local storage (SQLite) to save task data.
 
@@ -15,13 +15,11 @@
 - **PDF Report**: Generate a PDF report of all tasks and share or print them.
 
 ---
+![Uploading WhatsApp Imag![WhatsApp Image 2025-04-22 at 12 41 02_d7d94323](https://github.com/user-attachments/assets/ac298e19-57dd-4df0-8d74-885959e3ae34)![WhatsApp Image 2025-04-22 at 12 41 03_e4147373](https://github.com/user-attachments/assets/deb256e3-1f78-49ad-aa2b-7c781f687afa)
+e 2025-04-22 at 12.41.02_8a09ff77.jpg…]()
+![WhatsApp Image 2025-04-22 at 12 41 01_b32e444d](https://github.com/user-attachments/assets/abb53c56-6426-4a93-8f3f-3a78dceb9ad8)
 
-| **Screen**               | **Screenshot**                             | **Screen**               | **Screenshot**                             |
-|--------------------------|--------------------------------------------|--------------------------|--------------------------------------------|
-| **Home Screen**           | ![Home Screen](https://github.com/user-attachments/assets/e4de2584-ee36-433f-b90b-fed06637ad3a) | **Add Task Screen**       | ![Add Task Screen](https://github.com/user-attachments/assets/e3aff5e3-82d6-4672-b05b-5d4cc08627d4) |
-| **Completed Tasks Screen**| ![Completed Tasks Screen](https://github.com/user-attachments/assets/56b5edc8-dbb8-4220-86f3-39a9ba6b9cca) | **Edit Task Screen**      | ![Edit Task Screen](https://github.com/user-attachments/assets/c012d2de-86be-4b2c-ad5d-903860210bcd) |
-| **Settings Screen**       | ![Settings Screen](https://github.com/user-attachments/assets/b4f059e8-1841-49fb-b9d8-d54f8d994d7d) | **Notification Settings** | ![Notification Settings](https://github.com/user-attachments/assets/98235a5f-1d28-41b4-99e8-71221e7023be) |
-| **Enable Notifications**  | ![Enable Notifications](https://github.com/user-attachments/assets/e349f39a-d70c-4c6b-9894-2202b0a2bd2b) | **PDF Saver**            | ![PDF Saver](https://github.com/user-attachments/assets/0de54f23-fb9a-41d3-bae0-d5fcfababf3f) |
+
 
 
 
@@ -29,8 +27,7 @@
 
 ---
 ## Video Demo
-![1000098246](https://github.com/user-attachments/assets/10f2fe03-2309-40b6-a9e8-4f4378779917)
----
+
 ## Dependencies
 
 This project uses the following dependencies:
