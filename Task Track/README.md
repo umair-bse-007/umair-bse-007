@@ -1,4 +1,4 @@
-# TaskTrack - Task Management Mobile App
+
 
 **TaskTrack** is a task management mobile application built with **Flutter**. This app helps users manage their tasks efficiently by providing features such as adding, editing, deleting, marking tasks as completed, generating PDF reports, and receiving notifications. It also supports theme customization (dark/light mode) and integrates local storage (SQLite) to save task data.
 
@@ -16,21 +16,31 @@
 
 ---
 
-| **Screen**               | **Screenshot**                             | **Screen**               | **Screenshot**                             |
-|--------------------------|--------------------------------------------|--------------------------|--------------------------------------------|
-| **Home Screen**           | ![Home Screen](https://github.com/user-attachments/assets/e4de2584-ee36-433f-b90b-fed06637ad3a) | **Add Task Screen**       | ![Add Task Screen](https://github.com/user-attachments/assets/e3aff5e3-82d6-4672-b05b-5d4cc08627d4) |
-| **Completed Tasks Screen**| ![Completed Tasks Screen](https://github.com/user-attachments/assets/56b5edc8-dbb8-4220-86f3-39a9ba6b9cca) | **Edit Task Screen**      | ![Edit Task Screen](https://github.com/user-attachments/assets/c012d2de-86be-4b2c-ad5d-903860210bcd) |
-| **Settings Screen**       | ![Settings Screen](https://github.com/user-attachments/assets/b4f059e8-1841-49fb-b9d8-d54f8d994d7d) | **Notification Settings** | ![Notification Settings](https://github.com/user-attachments/assets/98235a5f-1d28-41b4-99e8-71221e7023be) |
-| **Enable Notifications**  | ![Enable Notifications](https://github.com/user-attachments/assets/e349f39a-d70c-4c6b-9894-2202b0a2bd2b) | **PDF Saver**            | ![PDF Saver](https://github.com/user-attachments/assets/0de54f23-fb9a-41d3-bae0-d5fcfababf3f) |
+![WhatsApp Image 2025-04-22 at 12 41 05_bec47f58](https://github.com/user-attachments/assets/8646bd25-cec0-4b21-b14a-3fafc2ea5a51)
+
+![WhatsApp Image 2025-04-22 at 12 41 04_8069d641](https://github.com/user-attachments/assets/c28c350d-aad9-4c0b-9746-800b762f6eb2)
 
 
+https://github.com/user-attachments/assets/541ce51d-f24a-434e-a918-a5a9d82f2adc
+
+![WhatsApp Image 2025-04-22 at 12 41 03_63a10248](https://github.com/user-attachments/assets/b10d9489-1dc0-41f2-ac5d-6910f2fa5099)
+
+![WhatsApp Image 2025-04-22 at 12 41 02_d7d94323](https://github.com/user-attachments/assets/49f51b60-5737-4d51-b292-50b65c67ee84)
+![WhatsApp Image 2025-04-22 at 12 41 01_b32e444d](https://github.com/user-attachments/assets/ebff6bc7-b833-4a2a-a40c-322f18a3e6e6)
+
+
+![WhatsApp Image 2025-04-22 at 12 41 03_e4147373](https://github.com/user-attachments/assets/66b469c2-fa8a-47b6-b11c-e5c119e5957b)
+![WhatsApp Image 2025-04-22 at 12 41 02_8a09ff77](https://github.com/user-attachments/assets/1d00bc07-9707-4a73-acef-4d7c5c43933b)
 
 
 
 ---
-## Video Demo
-![1000098246](https://github.com/user-attachments/assets/10f2fe03-2309-40b6-a9e8-4f4378779917)
----
+## 
+
+https://github.com/user-attachments/assets/bec5d183-b675-4795-96b2-80771387ca41
+
+Video Demo
+
 ## Dependencies
 
 This project uses the following dependencies:
