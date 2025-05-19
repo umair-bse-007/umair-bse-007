@@ -4,12 +4,12 @@ import 'package:google_fonts/google_fonts.dart';
 ThemeData appTheme() {
   return ThemeData(
     brightness: Brightness.dark,
-    primaryColor: Color(0xFF1E3A8A),
-    scaffoldBackgroundColor: Color(0xFF1F2937),
+    primaryColor: Color(0xFF1A0033),
+    scaffoldBackgroundColor: Color(0xFF1F1F3D),
     colorScheme: ColorScheme.dark(
-      primary: Color(0xFF1E3A8A),
-      secondary: Color(0xFF06B6D4),
-      surface: Color(0xFF374151),
+      primary: Color(0xFF1A0033),
+      secondary: Color(0xFF00C4CC),
+      surface: Color(0xFF2A2A52),
     ),
     textTheme: GoogleFonts.robotoTextTheme(
       TextTheme(
@@ -29,20 +29,20 @@ ThemeData appTheme() {
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: Color(0xFF374151),
+      fillColor: Colors.white.withOpacity(0.1),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide.none,
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: Color(0xFF06B6D4), width: 2),
+        borderSide: BorderSide(color: Color(0xFF00C4CC), width: 2),
       ),
       labelStyle: TextStyle(color: Colors.white60),
       prefixIconColor: Colors.white60,
     ),
     cardTheme: CardTheme(
-      color: Color(0xFF374151),
+      color: Color(0xFF2A2A52),
       elevation: 4,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
     ),

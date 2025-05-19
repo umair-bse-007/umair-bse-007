@@ -5,7 +5,7 @@ import 'package:excel/excel.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 class StudentManagementScreen extends StatefulWidget {
-  const StudentManagementScreen({super.key});
+  const StudentManagementScreen({Key? key}) : super(key: key);
 
   @override
   _StudentManagementScreenState createState() => _StudentManagementScreenState();
@@ -20,28 +20,31 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
   Future<void> _addStudent() async {
     try {
       final response = await supabase.auth.signUp(
-        email: _emailController.text,
-        password: _passwordController.text,
-        data: {'name': _nameController.text, 'role': 'student'},
+        email: _emailController.text.trim(),
+        password: _passwordController.text.trim(),
+        data: {'name': _nameController.text.trim(), 'role': 'student'},
       );
       if (response.user != null) {
         await supabase.from('users').insert({
           'id': response.user!.id,
-          'name': _nameController.text,
-          'email': _emailController.text,
-          'password': _passwordController.text,
+          'name': _nameController.text.trim(),
+          'email': _emailController.text.trim(),
+          'password': _passwordController.text.trim(),
           'role': 'student',
         });
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('Student added successfully')),
           );
+          _nameController.clear();
+          _emailController.clear();
+          _passwordController.clear();
         }
       }
     } catch (e) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e')),
+          SnackBar(content: Text('Auth Error: $e')),
         );
       }
     }
@@ -57,22 +60,24 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
         var bytes = result.files.single.bytes;
         var excel = Excel.decodeBytes(bytes!);
         for (var row in excel['Sheet1'].rows.skip(1)) {
-          final name = row[0]?.value.toString();
-          final email = row[1]?.value.toString();
-          final password = 'default123'; // Generate random in production
-          final response = await supabase.auth.signUp(
-            email: email!,
-            password: password,
-            data: {'name': name, 'role': 'student'},
-          );
-          if (response.user != null) {
-            await supabase.from('users').insert({
-              'id': response.user!.id,
-              'name': name,
-              'email': email,
-              'password': password,
-              'role': 'student',
-            });
+          final name = row[0]?.value.toString()?.trim();
+          final email = row[1]?.value.toString()?.trim();
+          final password = 'default123';
+          if (name != null && email != null) {
+            final response = await supabase.auth.signUp(
+              email: email,
+              password: password,
+              data: {'name': name, 'role': 'student'},
+            );
+            if (response.user != null) {
+              await supabase.from('users').insert({
+                'id': response.user!.id,
+                'name': name,
+                'email': email,
+                'password': password,
+                'role': 'student',
+              });
+            }
           }
         }
         if (context.mounted) {
@@ -100,71 +105,49 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
           children: [
             TextField(
               controller: _nameController,
-              decoration: const InputDecoration(
-                labelText: 'Name',
-                prefixIcon: Icon(Icons.person),
-              ),
+              decoration: const InputDecoration(labelText: 'Name', prefixIcon: Icon(Icons.person)),
             ).animate().slideX(duration: 500.ms, begin: -0.2),
             const SizedBox(height: 12),
             TextField(
               controller: _emailController,
-              decoration: const InputDecoration(
-                labelText: 'Email',
-                prefixIcon: Icon(Icons.email),
-              ),
+              decoration: const InputDecoration(labelText: 'Email', prefixIcon: Icon(Icons.email)),
             ).animate().slideX(duration: 500.ms, begin: -0.2, delay: 100.ms),
             const SizedBox(height: 12),
             TextField(
               controller: _passwordController,
-              decoration: const InputDecoration(
-                labelText: 'Password',
-                prefixIcon: Icon(Icons.lock),
-              ),
+              decoration: const InputDecoration(labelText: 'Password', prefixIcon: Icon(Icons.lock)),
               obscureText: true,
             ).animate().slideX(duration: 500.ms, begin: -0.2, delay: 200.ms),
             const SizedBox(height: 20),
-            Container(
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF1E3A8A), Color(0xFF06B6D4)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: ElevatedButton(
-                onPressed: _addStudent,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.transparent,
-                  shadowColor: Colors.transparent,
-                  minimumSize: const Size(double.infinity, 50),
-                ),
-                child: const Text('Add Student', style: TextStyle(fontSize: 16)),
-              ),
-            ).animate().scale(duration: 500.ms, delay: 300.ms),
+            _buildButton('Add Student', _addStudent),
             const SizedBox(height: 20),
-            Container(
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF1E3A8A), Color(0xFF06B6D4)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: ElevatedButton(
-                onPressed: _uploadExcel,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.transparent,
-                  shadowColor: Colors.transparent,
-                  minimumSize: const Size(double.infinity, 50),
-                ),
-                child: const Text('Upload Excel', style: TextStyle(fontSize: 16)),
-              ),
-            ).animate().scale(duration: 500.ms, delay: 400.ms),
+            _buildButton('Upload Excel', _uploadExcel),
           ],
         ),
       ),
     );
+  }
+
+  Widget _buildButton(String label, VoidCallback onPressed) {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xFF4C1D95), Color(0xFF00C4CC)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 10)],
+      ),
+      child: ElevatedButton(
+        onPressed: onPressed,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.transparent,
+          shadowColor: Colors.transparent,
+          minimumSize: const Size(double.infinity, 50),
+        ),
+        child: Text(label, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+      ),
+    ).animate().scale(duration: 500.ms);
   }
 }
