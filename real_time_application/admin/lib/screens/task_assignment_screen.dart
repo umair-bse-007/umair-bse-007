@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 
 class TaskAssignmentScreen extends StatefulWidget {
   const TaskAssignmentScreen({super.key});
@@ -26,9 +27,11 @@ class _TaskAssignmentScreenState extends State<TaskAssignmentScreen> {
         .from('users')
         .select()
         .eq('role', 'student');
-    setState(() {
-      _students = response as List<Map<String, dynamic>>;
-    });
+    if (mounted) {
+      setState(() {
+        _students = response as List<Map<String, dynamic>>;
+      });
+    }
   }
 
   Future<void> _assignTask() async {
@@ -39,13 +42,22 @@ class _TaskAssignmentScreenState extends State<TaskAssignmentScreen> {
         'description': _descriptionController.text,
         'status': 'pending',
       });
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Task assigned successfully')),
-      );
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Task assigned successfully')),
+        );
+      }
+      _titleController.clear();
+      _descriptionController.clear();
+      setState(() {
+        _selectedStudentId = null;
+      });
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error: $e')),
-      );
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error: $e')),
+        );
+      }
     }
   }
 
@@ -57,8 +69,17 @@ class _TaskAssignmentScreenState extends State<TaskAssignmentScreen> {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            DropdownButton<String>(
-              hint: const Text('Select Student'),
+            DropdownButtonFormField<String>(
+              decoration: InputDecoration(
+                labelText: 'Select Student',
+                prefixIcon: const Icon(Icons.person),
+                filled: true,
+                fillColor: const Color(0xFF374151),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide.none,
+                ),
+              ),
               value: _selectedStudentId,
               onChanged: (value) {
                 setState(() {
@@ -71,21 +92,43 @@ class _TaskAssignmentScreenState extends State<TaskAssignmentScreen> {
                 child: Text(student['name']),
               ))
                   .toList(),
-
-            ),
+            ).animate().slideX(duration: 500.ms, begin: -0.2),
+            const SizedBox(height: 12),
             TextField(
               controller: _titleController,
-              decoration: const InputDecoration(labelText: 'Task Title'),
-            ),
+              decoration: const InputDecoration(
+                labelText: 'Task Title',
+                prefixIcon: Icon(Icons.title),
+              ),
+            ).animate().slideX(duration: 500.ms, begin: -0.2, delay: 100.ms),
+            const SizedBox(height: 12),
             TextField(
               controller: _descriptionController,
-              decoration: const InputDecoration(labelText: 'Description'),
-            ),
+              decoration: const InputDecoration(
+                labelText: 'Description',
+                prefixIcon: Icon(Icons.description),
+              ),
+            ).animate().slideX(duration: 500.ms, begin: -0.2, delay: 200.ms),
             const SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: _assignTask,
-              child: const Text('Assign Task'),
-            ),
+            Container(
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF1E3A8A), Color(0xFF06B6D4)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: ElevatedButton(
+                onPressed: _assignTask,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.transparent,
+                  shadowColor: Colors.transparent,
+                  minimumSize: const Size(double.infinity, 50),
+                ),
+                child: const Text('Assign Task', style: TextStyle(fontSize: 16)),
+              ),
+            ).animate().scale(duration: 500.ms, delay: 300.ms),
           ],
         ),
       ),
