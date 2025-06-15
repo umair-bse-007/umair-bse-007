@@ -13,7 +13,7 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _idController = TextEditingController();x
+  final _idController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _isStudent = true;
   bool _isPasswordVisible = false;
@@ -40,7 +40,7 @@ class _LoginScreenState extends State<LoginScreen> {
           Get.to(() => AdminDashboard());
         }
       } else {
-        Get.snackbar('Error', 'Invalid credentials');
+        Get.snackbar('Error', 'Invalid credentials', backgroundColor: Colors.red);
       }
     }
   }

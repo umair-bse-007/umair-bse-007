@@ -1,4 +1,4 @@
-class User {
+class AppUser {
   final String id;
   final String email;
   final String role;
@@ -7,7 +7,7 @@ class User {
   final String? studentId;
   final String name;
 
-  User({
+  AppUser({
     required this.id,
     required this.email,
     required this.role,
@@ -17,8 +17,8 @@ class User {
     required this.name,
   });
 
-  factory User.fromJson(Map<String, dynamic> json) {
-    return User(
+  factory AppUser.fromJson(Map<String, dynamic> json) {
+    return AppUser(
       id: json['id'],
       email: json['email'],
       role: json['role'],

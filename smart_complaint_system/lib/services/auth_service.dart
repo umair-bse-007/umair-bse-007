@@ -4,20 +4,20 @@ import '../models/user.dart';
 class AuthService {
   final supabase = Supabase.instance.client;
 
-  Future<User?> loginStudent(String studentId, String password) async {
+  Future<AppUser?> loginStudent(String studentId, String password) async {
     try {
       final response = await supabase.rpc('login_student', params: {
         'student_id': studentId,
-        'password': password, // Replace with proper hashing in production
+        'password': password,
       });
-      return User.fromJson(response);
+      return AppUser.fromJson(response);
     } catch (e) {
       print('Login error: $e');
       return null;
     }
   }
 
-  Future<User?> loginAdminAdvisorHod(String email, String password) async {
+  Future<AppUser?> loginAdminAdvisorHod(String email, String password) async {
     try {
       final response = await supabase.auth.signInWithPassword(
         email: email,
@@ -28,7 +28,7 @@ class AuthService {
           .select()
           .eq('id', response.user!.id)
           .single();
-      return User.fromJson(userData);
+      return AppUser.fromJson(userData);
     } catch (e) {
       print('Login error: $e');
       return null;
