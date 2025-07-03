@@ -4,51 +4,70 @@ import '../models/user.dart';
 class AuthService {
   final supabase = Supabase.instance.client;
 
-  Future<AppUser?> loginStudent(String studentId, String password) async {
+  Future<AppUser?> login(String emailOrStudentId, String password, bool isStudent) async {
     try {
-      final response = await supabase.rpc('login_student', params: {
-        'student_id': studentId,
-        'password': password,
-      });
-      return AppUser.fromJson(response);
+      print('Login attempt: emailOrStudentId=$emailOrStudentId, isStudent=$isStudent');
+      if (isStudent) {
+        final userData = await supabase
+            .from('users')
+            .select()
+            .eq('student_id', emailOrStudentId)
+            .eq('role', 'student')
+            .single();
+        print('Student data: $userData');
+        final response = await supabase.auth.signInWithPassword(
+          email: userData['email'],
+          password: password,
+        );
+        print('signInWithPassword response: ${response.user?.id}');
+        return AppUser.fromJson(userData);
+      } else {
+        final response = await supabase.auth.signInWithPassword(
+          email: emailOrStudentId,
+          password: password,
+        );
+        print('signInWithPassword response: ${response.user?.id}');
+        final userData = await supabase
+            .from('users')
+            .select()
+            .eq('id', response.user!.id)
+            .single();
+        print('User data: $userData');
+        return AppUser.fromJson(userData);
+      }
     } catch (e) {
       print('Login error: $e');
       return null;
     }
   }
 
-  Future<AppUser?> loginAdminAdvisorHod(String email, String password) async {
+  Future<void> addStudent({
+    required String email,
+    required String password,
+    required String name,
+    required String studentId,
+    String? batchId,
+    String? departmentId,
+  }) async {
     try {
-      final response = await supabase.auth.signInWithPassword(
+      print('Adding student: email=$email, studentId=$studentId');
+      final response = await supabase.auth.signUp(
         email: email,
         password: password,
       );
-      final userData = await supabase
-          .from('users')
-          .select()
-          .eq('id', response.user!.id)
-          .single();
-      return AppUser.fromJson(userData);
+      await supabase.from('users').insert({
+        'id': response.user!.id,
+        'email': email,
+        'role': 'student',
+        'student_id': studentId,
+        'name': name,
+        'batch_id': batchId,
+        'department_id': departmentId,
+      });
+      print('Student added: ${response.user!.id}');
     } catch (e) {
-      print('Login error: $e');
-      return null;
+      print('Add student error: $e');
+      throw e;
     }
-  }
-
-  Future<void> signUp(String email, String password, String role, String name,
-      {String? studentId, String? batchId, String? departmentId}) async {
-    final response = await supabase.auth.signUp(
-      email: email,
-      password: password,
-    );
-    await supabase.from('users').insert({
-      'id': response.user!.id,
-      'email': email,
-      'role': role,
-      'name': name,
-      'student_id': studentId,
-      'batch_id': batchId,
-      'department_id': departmentId,
-    });
   }
 }
