@@ -21,14 +21,11 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _login() async {
     if (_formKey.currentState!.validate()) {
-      var user;
-      if (_isStudent) {
-        user = await _authService.loginStudent(
-            _idController.text, _passwordController.text);
-      } else {
-        user = await _authService.loginAdminAdvisorHod(
-            _idController.text, _passwordController.text);
-      }
+      final user = await _authService.login(
+        _idController.text,
+        _passwordController.text,
+        _isStudent,
+      );
       if (user != null) {
         if (user.role == 'student') {
           Get.to(() => StudentDashboard());
@@ -58,7 +55,8 @@ class _LoginScreenState extends State<LoginScreen> {
               TextFormField(
                 controller: _idController,
                 decoration: InputDecoration(
-                    labelText: _isStudent ? 'Student ID' : 'Email'),
+                  labelText: _isStudent ? 'Student ID' : 'Email',
+                ),
                 validator: (value) =>
                 value!.isEmpty ? 'Please enter ID/Email' : null,
               ),
