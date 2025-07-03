@@ -7,8 +7,8 @@ import 'services/notification_service.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Supabase.initialize(
-    url: 'https://zffmkghcfnaupdaoxxlg.supabase.co', // Replace with your Supabase URL
-    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpmZm1rZ2hjZm5hdXBkYW94eGxnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDkzOTQwMDksImV4cCI6MjA2NDk3MDAwOX0.NGqyZMx8I3-FrWdqSVdKkw5_r87I9e246kaG0MaM_Mc', // Replace with your Supabase Anon Key
+    url: 'https://rvxltoagmykwhvjwsraq.supabase.co', // Replace with your Supabase URL
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ2eGx0b2FnbXlrd2h2andzcmFxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTE1MTgyMzUsImV4cCI6MjA2NzA5NDIzNX0.vlbfYxSKIa9t7PcZolds-LRue0B_Ve1c5dXOtHg4m9s', // Replace with your Supabase Anon Key
   );
   await NotificationService().init();
   runApp(MyApp());
