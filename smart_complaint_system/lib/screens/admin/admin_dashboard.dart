@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import '../../services/auth_service.dart';
 import '../login_screen.dart';
 
-
 class AdminDashboard extends StatefulWidget {
   @override
   _AdminDashboardState createState() => _AdminDashboardState();
@@ -350,7 +349,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                                         ),
                                         DropdownButton<String>(
                                           value: _filter,
-                                          items: ['All', 'Solved', 'Pending', 'Rejected']
+                                          items: ['All', 'Escalated to HOD', 'Submitted', 'In Progress', 'Solved', 'Rejected']
                                               .map((String value) => DropdownMenuItem<String>(
                                             value: value,
                                             child: Text(value, style: TextStyle(color: Color(0xFF26A69A), fontSize: 16)),
